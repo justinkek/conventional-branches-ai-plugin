@@ -1,0 +1,11 @@
+{
+	"name": "conventional-branches-ai-plugin",
+	"version": "0.1.0",
+	"description": "Hold a new branch to Conventional Branch, without the prefixes that name the agent.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT",
+	"repository": "https://github.com/justinkek/conventional-branches-ai-plugin"
+}

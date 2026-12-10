@@ -1,0 +1,91 @@
+{
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/refresh.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/load-rules.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/mark-session-started.sh\""
+					}
+				]
+			}
+		],
+		"PreToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/guard-branch-names.sh\"",
+						"if": "Bash(git branch *)"
+					}
+				]
+			},
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/guard-branch-names.sh\"",
+						"if": "Bash(git checkout *)"
+					}
+				]
+			},
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/guard-branch-names.sh\"",
+						"if": "Bash(git push *)"
+					}
+				]
+			},
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/guard-branch-names.sh\"",
+						"if": "Bash(git switch *)"
+					}
+				]
+			},
+			{
+				"matcher": "mcp__remote-devices__device_bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/guard-branch-names.sh\""
+					}
+				]
+			}
+		],
+		"UserPromptSubmit": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/note-a-new-version.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/print-session-start-if-missed.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/conventional-branches-ai-plugin/distributions/claude-code-cloud/hooks/replay-notes.sh\""
+					}
+				]
+			}
+		]
+	}
+}

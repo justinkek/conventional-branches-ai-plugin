@@ -1,0 +1,39 @@
+{
+	"conventional-branches-ai-plugin": {
+		"SessionStart": [
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" SessionStart \"load-rules.sh\""
+			},
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" SessionStart \"mark-session-started.sh\""
+			}
+		],
+		"PreToolUse": [
+			{
+				"matcher": "^(run_command)$",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"./antigravity-hook.sh\" PreToolUse \"guard-branch-names.sh\""
+					}
+				]
+			}
+		],
+		"PreInvocation": [
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" UserPromptSubmit \"note-a-new-version.sh\""
+			},
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" UserPromptSubmit \"print-session-start-if-missed.sh\""
+			},
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" UserPromptSubmit \"replay-notes.sh\""
+			}
+		]
+	}
+}

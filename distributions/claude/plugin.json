@@ -1,0 +1,45 @@
+{
+	"name": "conventional-branches-ai-plugin",
+	"version": "0.1.0",
+	"description": "Hold a new branch to Conventional Branch, without the prefixes that name the agent.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT",
+	"repository": "justinkek/conventional-branches-ai-plugin",
+	"ai-plugin-sdk": {
+		"version": "0.15.1"
+	},
+	"ships": [
+		"rules"
+	],
+	"hooks": {
+		"session_start": [
+			"load-rules.sh"
+		],
+		"before_tool": [
+			{
+				"script": "guard-branch-names.sh",
+				"on": [
+					"bash(git checkout *)",
+					"bash(git switch *)",
+					"bash(git branch *)",
+					"bash(git push *)"
+				]
+			}
+		]
+	},
+	"settings": {
+		"AGENT_PREFIXES": {
+			"kind": "switch",
+			"default": "off",
+			"says": "whether the prefixes that name the agent - ai, claude, codex, copilot, cursor - are allowed"
+		},
+		"EXTRA_TYPES": {
+			"kind": "text",
+			"default": "",
+			"says": "further prefixes this project allows, separated by colons"
+		}
+	}
+}

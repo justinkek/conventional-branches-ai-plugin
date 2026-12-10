@@ -1,0 +1,16 @@
+{
+	"name": "conventional-branches-ai-plugin",
+	"interface": {
+		"displayName": "conventional-branches-ai-plugin",
+		"shortDescription": "Hold a new branch to Conventional Branch, without the prefixes that name the agent."
+	},
+	"plugins": [
+		{
+			"name": "conventional-branches-ai-plugin",
+			"source": {
+				"source": "local",
+				"path": "./distributions/codex"
+			}
+		}
+	]
+}
